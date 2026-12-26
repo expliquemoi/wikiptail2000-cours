@@ -1,0 +1,139 @@
+MINI-PROJET PYTHON — LE CARNET DE NOTES DE CLASSE
+============================================================
+
+OBJECTIF : écrire un petit programme qui enregistre des notes dans un
+fichier, les relit et affiche des statistiques. Durée : 1 h à 1 h 30.
+Niveau : après les fiches « conditions et boucles » et « fonctions ».
+
+CE QUE LE PROGRAMME DOIT FAIRE
+  1) Ajouter un élève avec sa note (nom ; note).
+  2) Afficher la liste des notes enregistrées.
+  3) Calculer la moyenne de la classe.
+  4) Trouver la meilleure et la pire note.
+  5) Quitter proprement.
+
+LE FICHIER DE DONNÉES
+Un fichier texte « notes.txt » dans le même dossier que le programme.
+Une ligne par élève, séparée par des points-virgules :
+  Attempt;15
+  Nes;12
+  Sam;8
+Pourquoi du texte simple ? C'est lisible dans le Bloc-notes et ça
+s'ouvre dans un tableur (Excel, LibreOffice) en important en CSV.
+
+ÉTAPE 1 — LES FONCTIONS DE BASE
+  FICHIER = "notes.txt"
+
+  def lire_notes():
+      """Renvoie la liste des (nom, note) enregistrés."""
+      eleves = []
+      try:
+          with open(FICHIER, "r", encoding="utf-8") as f:
+              for ligne in f:
+                  morceaux = ligne.strip().split(";")
+                  if len(morceaux) == 2:
+                      eleves.append((morceaux[0], float(morceaux[1])))
+      except FileNotFoundError:
+          pass            # le fichier n'existe pas encore : liste vide
+      return eleves
+
+  def ajouter(nom, note):
+      with open(FICHIER, "a", encoding="utf-8") as f:
+          f.write(f"{nom};{note}\n")
+      print(f"Note ajoutée pour {nom}.")
+
+Le try / except FileNotFoundError évite un plantage au premier
+lancement, quand notes.txt n'existe pas encore.
+
+ÉTAPE 2 — LES STATISTIQUES
+  def moyenne(eleves):
+      if not eleves:
+          return None
+      return sum(n for _, n in eleves) / len(eleves)
+
+  def afficher(eleves):
+      if not eleves:
+          print("Aucune note pour le moment.")
+          return
+      for nom, note in eleves:
+          print(f"  {nom:<10} {note:>5.2f}")
+      m = moyenne(eleves)
+      meilleur = max(eleves, key=lambda e: e[1])
+      pire = min(eleves, key=lambda e: e[1])
+      print(f"Moyenne de la classe : {m:.2f}")
+      print(f"Meilleure note : {meilleur[0]} ({meilleur[1]})")
+      print(f"Note la plus basse : {pire[0]} ({pire[1]})")
+
+ÉTAPE 3 — LE MENU
+  def demander_note():
+      while True:
+          texte = input("Note sur 20 (0 pour annuler) : ")
+          try:
+              note = float(texte)
+          except ValueError:
+              print("Ce n'est pas un nombre. Réessaie.")
+              continue
+          if note == 0:
+              return None
+          if 0 <= note <= 20:
+              return note
+          print("La note doit être entre 0 et 20.")
+
+  def menu():
+      while True:
+          print("\n--- CARNET DE NOTES ---")
+          print("1. Ajouter une note")
+          print("2. Afficher les notes")
+          print("3. Quitter")
+          choix = input("Ton choix : ")
+          if choix == "1":
+              nom = input("Nom de l'élève : ").strip()
+              if not nom:
+                  print("Nom vide : annulé.")
+                  continue
+              note = demander_note()
+              if note is not None:
+                  ajouter(nom, note)
+          elif choix == "2":
+              afficher(lire_notes())
+          elif choix == "3":
+              print("Au revoir !")
+              break
+          else:
+              print("Choix inconnu (1, 2 ou 3).")
+
+  if __name__ == "__main__":
+      menu()
+
+ÉTAPE 4 — TESTER (SCÉNARIO)
+  a) Lancer : les notes s'affichent vides au premier lancement.
+  b) Ajouter Attempt 15, puis Nes 12.
+  c) Afficher : la moyenne doit être 13.50, meilleure Attempt, pire Nes.
+  d) Taper « abc » comme note : le programme redemande sans planter.
+  e) Taper 25 : refusé (hors limites).
+  f) Quitter, rouvrir le fichier notes.txt dans le Bloc-notes : les
+     deux lignes sont bien là.
+  g) Relancer le programme et afficher : les notes sont toujours là.
+
+ÉTAPE 5 — EXTENSIONS (AU CHOIX, POUR ALLER PLUS LOIN)
+  a) Ajouter une option « Supprimer un élève » (relire, filtrer, réécrire).
+  b) Trier les notes de la meilleure à la pire (eleves.sort).
+  c) Afficher la moyenne par tranche (notes >= 10 / notes < 10).
+  d) Exporter en HTML : une page avec un tableau (<table>) des notes.
+  e) Protéger contre les doublons de nom (demander confirmation).
+
+GRILLE D'ÉVALUATION (sur 20)
+  Le programme démarre sans erreur ................. 4
+  Ajout + relecture depuis le fichier ............. 5
+  Moyenne, max, min corrects ...................... 4
+  Gestion des erreurs (texte, hors limites, 0) .... 3
+  Menu clair et code lisible (noms, fonctions) .... 2
+  Extensions ou commentaires ...................... 2
+
+CONSEILS POUR LE PROFESSEUR
+  - Faire écrire d'abord les fonctions puis le menu : une idée à la fois.
+  - Faire tester chaque fonction seule dans le mode interactif (>>>).
+  - Un élève bloqué sur une erreur : lire le message ensemble, ligne
+    par ligne, avant toute correction.
+  - Faire comparer deux solutions (par exemple : avec ou sans la
+    fonction moyenne) et discuter laquelle est la plus claire.
