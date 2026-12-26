@@ -1,0 +1,10 @@
+{
+  "version": "1.2",
+  "date": "2026-12-26",
+  "notes": "Ajout : Wi-Fi 6E/7, mini-projet Python (carnet de notes), couleurs hexadécimales",
+  "files": [
+    { "path": "wifii/theorie/03-wifi-6e.txt", "url": "cours/wifii/theorie/03-wifi-6e.txt" },
+    { "path": "python/pratique/03-mini-projet.txt", "url": "cours/python/pratique/03-mini-projet.txt" },
+    { "path": "theorie/bases/03-couleurs-hexadecimales.txt", "url": "cours/theorie/bases/03-couleurs-hexadecimales.txt" }
+  ]
+}
