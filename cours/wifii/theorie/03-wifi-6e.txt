@@ -1,0 +1,54 @@
+WI-FI 6E ET WI-FI 7 — LA NOUVELLE BANDE DES 6 GHz
+============================================================
+
+1. RAPPEL : LES BANDES DU WI-FI
+  2,4 GHz : porte loin, lent, très encombré (canaux 1, 6, 11 propres).
+  5 GHz   : rapide, portée plus courte, beaucoup de canaux.
+  6 GHz   : NOUVEAU avec le Wi-Fi 6E — une autoroute presque vide.
+
+2. WI-FI 6E : LE 6 GHz
+Le Wi-Fi 6 (802.11ax) existe en deux versions :
+  - Wi-Fi 6   : fonctionne sur 2,4 et 5 GHz.
+  - Wi-Fi 6E  : ajoute la bande des 6 GHz (5,925 à 7,125 GHz en Europe).
+Pourquoi c'est mieux ?
+  - Beaucoup plus de canaux : moins de voisins sur la même fréquence.
+  - Pas de micro-ondes ni de Bluetooth dans cette bande.
+  - Des canaux plus larges (80, 160, 320 MHz) : plus de débit.
+  - La latence baisse quand il y a beaucoup d'appareils.
+Limites :
+  - Portée plus courte qu'en 2,4 GHz : un mur de plus et ça faiblit.
+  - Il faut une box Wi-Fi 6E ET un appareil compatible 6 GHz.
+  - En France, la bande 6 GHz est autorisée depuis 2021 (décision ARCEP).
+
+3. WI-FI 7 (802.11be)
+Arrivé à partir de 2024. Nouveautés principales :
+  - La bande 6 GHz est intégrée de base (pas besoin du « E »).
+  - Multi-Link Operation (MLO) : un appareil peut parler sur deux
+    bandes en même temps (plus fiable, latence plus stable).
+  - Canaux jusqu'à 320 MHz : débit théorique très élevé.
+  - 4K-QAM : plus de données par signal.
+En pratique : les débits annoncés (10 à 40 Gbit/s) sont théoriques.
+La vraie différence se voit quand 20 appareils tournent en même temps.
+
+4. COMMENT SAVOIR SI ON EN PROFITE ?
+  1) Dans la box : section Wi-Fi, chercher « Wi-Fi 6E », « 6 GHz »,
+     ou une fréquence « 6 GHz » dans les réglages.
+  2) Sur le PC : invite de commandes (cmd) >
+       netsh wlan show drivers
+     Chercher la ligne « Types de radio pris en charge » :
+     présence de 802.11ax et de la mention 6 GHz.
+  3) Sur le téléphone : Paramètres > Wi-Fi > détails du réseau :
+     la fréquence affichée (2,4 / 5 / 6 GHz) et la norme.
+  4) Un test de débit à côté de la box, puis à 10 m avec un mur.
+
+5. CONSEILS PRATIQUES
+  - Sépare les noms de réseaux : « Maison-24 », « Maison-5 », « Maison-6 ».
+  - Connecte les appareils récents au 6 GHz (près de la box) ou au 5 GHz.
+  - Garde le 2,4 GHz pour les objets connectés et les pièces éloignées.
+  - Un câble Ethernet reste le meilleur choix pour un PC fixe.
+  - Le Wi-Fi 6E ne remplace pas la fibre : c'est le dernier maillon.
+
+6. À RETENIR POUR LE COURS
+  Wi-Fi 6E = Wi-Fi 6 + bande 6 GHz. Wi-Fi 7 = 6 GHz + MLO + canaux
+  320 MHz. Plus de fréquence = plus de débit mais moins de portée.
+  Les murs et la distance comptent toujours autant qu'avant.
