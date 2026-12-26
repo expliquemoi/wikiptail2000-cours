@@ -1,0 +1,103 @@
+COULEURS, HEXADÉCIMAL ET ROUGE-VERT-BLEU (RGB)
+============================================================
+
+1. UN ÉCRAN NE FABRIQUE QUE TROIS LUMIÈRES
+Chaque pixel d'un écran est fait de trois minuscules sources de lumière :
+rouge (R), vert (V ou G) et bleu (B). En les mélangeant, on obtient
+toutes les couleurs. C'est le modèle RVB (en anglais RGB).
+  Rouge + Vert          = Jaune
+  Vert  + Bleu          = Cyan
+  Rouge + Bleu          = Magenta
+  Rouge + Vert + Bleu   = Blanc
+  Rien du tout          = Noir
+
+2. L'INTENSITÉ DE CHAQUE COULEUR : DE 0 À 255
+Chaque composante (rouge, vert, bleu) va de 0 (éteint) à 255 (plein).
+Pourquoi 255 ? Parce que 255 est la plus grande valeur que l'on peut
+écrire sur 1 octet (8 bits) : 11111111 en binaire = 255.
+Trois composantes = 3 octets = 24 bits = plus de 16 millions de couleurs
+(256 x 256 x 256 = 16 777 216). C'est le « True Color ».
+  (0, 0, 0)          noir
+  (255, 255, 255)    blanc
+  (255, 0, 0)        rouge pur
+  (0, 128, 0)        vert
+  (0, 0, 128)        bleu marine
+
+3. L'ÉCRITURE HEXADÉCIMALE : #RRGGBB
+En informatique et sur le Web, on écrit ces trois nombres en
+hexadécimal (base 16), sur 2 chiffres chacun :
+  #RRGGBB      -> # = signe de la couleur, RR rouge, GG vert, BB bleu
+Chaque paire hexadécimale va de 00 (0) à FF (255) :
+  00 = 0    0A = 10    40 = 64    80 = 128    C0 = 192   FF = 255
+Exemples :
+  #000000  noir
+  #FFFFFF  blanc
+  #FF0000  rouge
+  #00FF00  vert pur
+  #0000FF  bleu pur
+  #000080  bleu marine  (le bleu du titre de WikiPortail 2000 !)
+  #C0C0C0  gris rétro Windows classique
+  #FFA500  orange
+  #FFD700  or
+
+4. CONVERTIR HEXA -> DÉCIMAL (MÉTHODE)
+Chaque chiffre hexa pèse une puissance de 16 :  16  puis  1.
+Pour la paire « 80 » : 8 x 16 + 0 x 1 = 128.
+Pour « FF » : 15 x 16 + 15 = 255.
+Pour « C0 » : 12 x 16 + 0 = 192.
+Pour « 4A » : 4 x 16 + 10 = 74.
+Pour « 80 » « C0 » « 80 » (#80C080) : (128, 192, 128) = un vert grisé.
+
+5. LA NOTATION RACCOURCIE : #RGB
+Quand les paires sont identiques, on peut écrire un seul chiffre :
+  #FFF  = #FFFFFF  (blanc)
+  #000  = #000000  (noir)
+  #F00  = #FF0000  (rouge)
+  #08F  = #0088FF  (bleu clair)
+  #ABC  = #AABBCC
+
+6. REGARDER LA COULEUR D'UN PIXEL (SANS LOGICIEL)
+  1) Ouvre une page dans le navigateur, appuie sur F12.
+  2) Onglet Éléments : clique sur l'icône « sélectionner un élément »
+     puis sur un titre ou un bouton de la page.
+  3) Dans le panneau « Styles », cherche « color: » ou
+     « background-color: ». La valeur est donnée en #RRGGBB ou rgb(...).
+  4) La pipette de l'onglet Styles permet de cliquer dans la page
+     pour lire la couleur d'un pixel.
+Dans un logiciel de dessin (Paint, GIMP, Photopea), la palette affiche
+aussi les valeurs R, V, B et le code hexadécimal.
+
+7. HEXA ET BINAIRE : LE MÊME NOMBRE
+Un chiffre hexadécimal = exactement 4 bits (un « nibble ») :
+  0 = 0000   1 = 0001   2 = 0010   3 = 0011
+  4 = 0100   5 = 0101   6 = 0110   7 = 0111
+  8 = 1000   9 = 1001   A = 1010   B = 1011
+  C = 1100   D = 1101   E = 1110   F = 1111
+Donc #FF = 1111 1111 en binaire, et #C0 = 1100 0000.
+C'est pour ça que les informaticiens aiment l'hexadécimal : il résume
+8 bits en 2 caractères seulement.
+
+8. TRANSPARENCE ET COULEURS AVEC ALPHA (RGB)
+On trouve aussi :
+  #RRGGBBAA      -> AA = transparence (00 invisible, FF opaque)
+  rgb(255, 0, 0)         -> écriture décimale
+  rgba(255, 0, 0, 0.5)   -> rouge à moitié transparent
+  hsl(0, 100%, 50%)      -> teinte, saturation, luminosité (rouge)
+Ces notations servent surtout dans les CSS de sites web.
+
+9. EXERCICES
+  a) Traduis en décimal : #FF, #0A, #40, #7F, #B4.
+  b) Écris en hexadécimal : (255, 128, 0) orange, (0, 0, 0) noir,
+     (128, 128, 128) gris moyen.
+  c) Quelle couleur donne #00FFFF ? #FF00FF ? #808000 ?
+  d) Quelle est la notation binaire de #3C ?
+  e) Sur une page web, trouve la couleur de fond d'un bouton avec F12.
+  f) Défi : dessine une palette de 5 couleurs « rétro » et donne leur
+     code #RRGGBB à côté (inspire-toi de #000080, #C0C0C0, #008080,
+     #FFFF00, #800000).
+
+CORRIGÉ RAPIDE
+  a) FF=255, 0A=10, 40=64, 7F=127, B4=180.
+  b) orange = #FF8000 ; noir = #000000 ; gris = #808080.
+  c) #00FFFF = cyan ; #FF00FF = magenta ; #808000 = olive.
+  d) #3C = 0011 1100.
