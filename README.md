@@ -11,10 +11,13 @@ https://raw.githubusercontent.com/expliquemoi/wikiptail2000-cours/main/manifest.
 ```
 
 C'est aussi la source par défaut du lanceur (quand `mise a jour/source.txt` n'existe pas).
+Au lancement, WikiPortail 2000 vérifie cette source automatiquement : si la version du manifeste
+est plus récente que celle installée, une pastille apparaît sur le bouton Cours et un bandeau
+s'affiche sur l'accueil.
 
-## Publier une nouvelle version (exemple : 1.3)
+## Publier une nouvelle version (exemple : 1.4)
 
-1. Modifier `manifest.json` : augmenter `version` ("1.3"), `date`, et écrire `notes`.
+1. Modifier `manifest.json` : augmenter `version` ("1.4"), `date`, et écrire `notes`.
 2. Ajouter les nouveaux fichiers `.txt` sous `cours/`, avec la même arborescence que le
 dossier « apprentissage pour nes » (ex. `cours/python/theorie/05-boucles-avancees.txt`).
 3. Ajouter une ligne dans `files` :
@@ -25,7 +28,10 @@ dossier « apprentissage pour nes » (ex. `cours/python/theorie/05-boucles-avanc
 Dans WikiPortail 2000 > Cours : « Vérifier les mises à jour », puis « Installer la mise à jour
 disponible ». Les fichiers arrivent dans le dossier « apprentissage pour nes » de l'élève.
 
-## Version en cours : 1.2 (2026-12-26)
+## Version en ligne : 1.3 (2026-12-26)
+
+Contenu de la mise à jour 1.3 (les 3 fichiers ci-dessous ; le pack embarqué 1.2 les reçoit
+par la mise en ligne, l'ancien manifeste 1.2 les contenait déjà) :
 
 - `wifii/theorie/03-wifi-6e.txt` — Wi-Fi 6E et Wi-Fi 7
 - `python/pratique/03-mini-projet.txt` — carnet de notes de classe
@@ -35,7 +41,7 @@ disponible ». Les fichiers arrivent dans le dossier « apprentissage pour nes �
 
 ```json
 {
-  "version": "1.3",
+  "version": "1.4",
   "date": "2027-01-15",
   "notes": "Texte affiché pendant la vérification",
   "files": [
